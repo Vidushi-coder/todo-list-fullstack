@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList WebApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="toDoList">
+        <div class="box">
+            <div class="heading">
+                <h1>To-Do List</h1>
+            </div>
+
+            <!-- ADD TASK FORM -->
+            <form method="POST" action="/add" class="task-wrapper">
+                <input type="text" name="task" placeholder="Add new task" required>
+                <button type="submit" class="AddTask">Add Task</button>
+            </form>
+
+            <!-- TASK LIST -->
+            <div class="taskBox">
+                {% if tasks %}
+                    {% for task in tasks %}
+                        <div class="task">
+                            {{ task.title }}
+                            <form method="POST" action="/delete/{{ task.id }}" style="display:inline;">
+                                <button type="submit">❌</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No Tasks Available!</p>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
