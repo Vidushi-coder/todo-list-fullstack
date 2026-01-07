@@ -25,6 +25,7 @@ The app allows users to add and delete tasks with persistent storage.
 ```bash
 pip install flask flask_sqlalchemy
 python app.py
+```
 
 ---
 
